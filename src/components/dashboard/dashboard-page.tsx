@@ -16,11 +16,11 @@ import { TasksTable } from "@/components/dashboard/tasks-table"
 export function DashboardPage() {
   return (
     <SidebarProvider>
-      <div className="min-h-screen bg-background">
+      <div className="flex min-h-screen bg-background">
         <Sidebar>
           <DashboardSidebar />
         </Sidebar>
-        <SidebarInset>
+        <div className="flex-1">
           <DashboardHeader />
           <main className="p-4 sm:p-6 lg:p-8">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -41,7 +41,7 @@ export function DashboardPage() {
                 <TasksTable />
             </div>
           </main>
-        </SidebarInset>
+        </div>
       </div>
     </SidebarProvider>
   )
