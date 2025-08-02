@@ -7,6 +7,8 @@ import { SummaryCard } from "@/components/dashboard/summary-card"
 import { ProjectCard } from "@/components/dashboard/project-card"
 import { TomorrowNote } from "@/components/dashboard/tomorrow-note"
 import { MyProgressClient } from "@/components/dashboard/my-progress-client"
+import { CallMeetingCard } from "@/components/dashboard/call-meeting-card"
+import { LastMeetingList } from "@/components/dashboard/last-meeting-list"
 
 const AllTaskIcon = () => (
     <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -87,6 +89,15 @@ export function DashboardPage() {
 
             <div className="mt-6">
               <MyProgressClient />
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
+              <div className="xl:col-span-1">
+                <CallMeetingCard />
+              </div>
+              <div className="xl:col-span-2">
+                <LastMeetingList />
+              </div>
             </div>
 
           </main>
