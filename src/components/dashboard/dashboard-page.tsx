@@ -1,13 +1,8 @@
 "use client"
 import {
   Activity,
-  BarChart3,
-  ClipboardCheck,
   CreditCard,
   DollarSign,
-  FolderKanban,
-  LayoutDashboard,
-  Settings,
   Users,
 } from "lucide-react"
 import { Sidebar, SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
@@ -18,20 +13,12 @@ import { OverviewChart } from "@/components/dashboard/overview-chart"
 import { RecentSales } from "@/components/dashboard/recent-sales"
 import { RecentProjects } from "@/components/dashboard/recent-projects"
 
-const navItems = [
-  { href: "#", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "#", icon: FolderKanban, label: "Projects" },
-  { href: "#", icon: ClipboardCheck, label: "Tasks" },
-  { href: "#", icon: BarChart3, label: "Reports" },
-  { href: "#", icon: Settings, label: "Settings" },
-];
-
 export function DashboardPage() {
   return (
     <SidebarProvider>
       <div className="min-h-screen bg-background">
         <Sidebar>
-          <DashboardSidebar navItems={navItems} />
+          <DashboardSidebar />
         </Sidebar>
         <SidebarInset>
           <DashboardHeader />
