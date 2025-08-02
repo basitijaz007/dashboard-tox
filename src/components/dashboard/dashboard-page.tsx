@@ -17,7 +17,7 @@ import { TasksTable } from "@/components/dashboard/tasks-table"
 export function DashboardPage() {
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen bg-background">
+      <div className="flex min-h-screen w-full bg-background">
         <Sidebar>
           <DashboardSidebar />
         </Sidebar>
@@ -26,10 +26,10 @@ export function DashboardPage() {
           <DashboardSubHeader />
           <main className="p-4 sm:p-6 lg:p-8">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <SummaryCard title="Total Revenue" value="$45,231.89" change="+20.1% from last month" icon={DollarSign} />
-              <SummaryCard title="New Customers" value="+2,350" change="+180.1% from last month" icon={Users} />
-              <SummaryCard title="Sales" value="+12,234" change="+19% from last month" icon={TrendingUp} />
-              <SummaryCard title="Projects" value="+573" change="+201 since last hour" icon={Briefcase} />
+              <SummaryCard title="All Task" value="32,981" change="Form Last Month" icon={Briefcase} />
+              <SummaryCard title="In Progress" value="2500" change="Form Last Month" icon={TrendingUp} />
+              <SummaryCard title="Stuck" value="1255" change="Form Last Month" icon={Users} />
+              <SummaryCard title="Done" value="4,678" change="Form Last Month" icon={DollarSign} />
             </div>
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
               <div className="lg:col-span-3">
