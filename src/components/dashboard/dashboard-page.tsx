@@ -6,7 +6,7 @@ import { DashboardSubHeader } from "@/components/dashboard/sub-header"
 import { SummaryCard } from "@/components/dashboard/summary-card"
 import { ProjectCard } from "@/components/dashboard/project-card"
 import { TomorrowNote } from "@/components/dashboard/tomorrow-note"
-import { MyProgress } from "@/components/dashboard/my-progress"
+import { MyProgressClient } from "@/components/dashboard/my-progress-client"
 
 const AllTaskIcon = () => (
     <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -86,7 +86,7 @@ export function DashboardPage() {
             </div>
 
             <div className="mt-6">
-              <MyProgress />
+              <MyProgressClient />
             </div>
 
           </main>
