@@ -37,10 +37,14 @@ export function LastMeetingList() {
       <CardContent>
         <div className="space-y-3">
           {meetingData.map((meeting, index) => (
-            <div key={index} className="grid grid-cols-[1fr_auto_1fr_auto_auto] items-center gap-4 p-3 rounded-lg bg-muted/30">
-              <p className="font-medium">{meeting.day}</p>
-              <p className={`${timeColors[meeting.time]} text-sm font-medium`}>{meeting.time}</p>
-              <p className="text-muted-foreground text-sm">{meeting.duration}</p>
+            <div key={index} className="flex items-center gap-4 p-3 rounded-lg bg-muted/30">
+              <div className="w-24 font-medium">{meeting.day}</div>
+              <div className="flex-1 flex items-center gap-4">
+                <div className="w-20">
+                    <p className={`${timeColors[meeting.time]} text-sm font-medium`}>{meeting.time}</p>
+                </div>
+                <p className="text-muted-foreground text-sm">{meeting.duration}</p>
+              </div>
               <TeamAvatars team={meeting.team} />
               <Button variant="ghost" size="icon" className="rounded-full bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700">
                   <Phone className="h-5 w-5" />
