@@ -1,4 +1,5 @@
 "use client"
+import React from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts"
 import { Card, CardContent } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -9,6 +10,16 @@ const data = [
 ]
 
 export function MyProgress() {
+    const [isClient, setIsClient] = React.useState(false)
+
+    React.useEffect(() => {
+        setIsClient(true)
+    }, [])
+
+    if (!isClient) {
+        return null
+    }
+
   return (
     <>
       <Card className="shadow-md">

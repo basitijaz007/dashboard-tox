@@ -1,12 +1,13 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Phone } from "lucide-react";
 
 const meetingData = [
   { day: "Today", time: "Morning", duration: "2 Hour", team: ["1", "2", "3", "4"] },
-  { day: "Tuesday", time: "Evening", duration: "5 Hour", team: ["1", "2", "3", "4"] },
-  { day: "Wednesday", time: "Morning", duration: "4 Hour", team: ["1", "2", "3", "4"] },
-  { day: "Thursday", time: "Evening", duration: "3 Hour", team: ["1", "2", "3", "4"] },
+  { day: "Tuesday", time: "Evening", duration: "5 Hour", team: ["1", "2", "3"] },
+  { day: "Wednesday", time: "Morning", duration: "4 Hour", team: ["1", "2", "3", "4", "5"] },
+  { day: "Thursday", time: "Evening", duration: "3 Hour", team: ["1", "2"] },
 ];
 
 const timeColors: { [key: string]: string } = {
@@ -36,14 +37,16 @@ export function LastMeetingList() {
       <CardContent>
         <div className="space-y-4">
           {meetingData.map((meeting, index) => (
-            <div key={index} className="grid grid-cols-[1fr_1fr_1fr_auto_auto] items-center gap-4 p-3 rounded-lg bg-muted/50">
-              <p className="font-medium">{meeting.day}</p>
-              <p className={`${timeColors[meeting.time]} font-semibold`}>{meeting.time}</p>
-              <p className="text-muted-foreground">{meeting.duration}</p>
+            <div key={index} className="grid grid-cols-[1fr_auto_auto_auto] items-center gap-4 p-3 rounded-lg bg-muted/50">
+              <div className="flex flex-col">
+                <p className="font-medium">{meeting.day}</p>
+                <p className={`${timeColors[meeting.time]} text-sm`}>{meeting.time}</p>
+              </div>
+              <p className="text-muted-foreground text-sm">{meeting.duration}</p>
               <TeamAvatars team={meeting.team} />
-              <button className="p-2 rounded-full bg-green-100 text-green-600 hover:bg-green-200">
+              <Button variant="ghost" size="icon" className="rounded-full bg-green-100 text-green-600 hover:bg-green-200 hover:text-green-700">
                   <Phone className="h-5 w-5" />
-              </button>
+              </Button>
             </div>
           ))}
         </div>

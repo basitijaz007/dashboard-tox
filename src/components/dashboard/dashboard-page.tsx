@@ -45,15 +45,15 @@ const DoneIcon = () => (
 
 const projectData = [
     { status: "Up Coming", title: "Mobile App Development", description: "UI component library for design system", deadline: "Nov 15, 2023", progress: 65, startDate: "Oct 1, 2023", priority: "High", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 24, activities: 128 },
-    { status: "In Progress", title: "Mobile App Development", description: "UI component library for design system", deadline: "Nov 15, 2023", progress: 65, startDate: "Oct 1, 2023", priority: "Low", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 24, activities: 128 },
-    { status: "Stuck", title: "Mobile App Development", description: "UI component library for design system", deadline: "Nov 15, 2023", progress: 65, startDate: "Oct 1, 2023", priority: "Low", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 24, activities: 128 },
-    { status: "Done", title: "Mobile App Development", description: "UI component library for design system", deadline: "Nov 15, 2023", progress: 65, startDate: "Oct 1, 2023", priority: "High", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 24, activities: 128 },
+    { status: "In Progress", title: "Web App Redesign", description: "Marketing materials for new campaign", deadline: "Dec 1, 2023", progress: 45, startDate: "Oct 15, 2023", priority: "Low", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 18, activities: 95 },
+    { status: "Stuck", title: "API Integration", description: "Connecting to third-party data provider", deadline: "Nov 20, 2023", progress: 20, startDate: "Sep 25, 2023", priority: "High", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 8, activities: 42 },
+    { status: "Done", title: "Brand Identity Update", description: "New logo and style guide", deadline: "Oct 30, 2023", progress: 100, startDate: "Sep 1, 2023", priority: "Medium", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 32, activities: 150 },
 ]
   
 export function DashboardPage() {
   return (
     <SidebarProvider>
-      <div className="relative min-h-screen w-full bg-background md:grid md:grid-cols-[auto_1fr]">
+      <div className="relative min-h-screen w-full bg-secondary md:grid md:grid-cols-[auto_1fr]">
         <Sidebar>
           <DashboardSidebar />
         </Sidebar>
@@ -62,10 +62,10 @@ export function DashboardPage() {
           <DashboardSubHeader />
           <main className="flex-1 p-4 sm:p-6 lg:p-8">
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              <SummaryCard title="All Task" value="32,981" change="Form Last Month" icon={<AllTaskIcon />} badgeVariant="info" />
-              <SummaryCard title="In Progress" value="2500" change="Form Last Month" icon={<InProgressIcon />} badgeVariant="warning" />
-              <SummaryCard title="Stuck" value="1255" change="Form Last Month" icon={<StuckIcon />} badgeVariant="destructive" />
-              <SummaryCard title="Done" value="4,678" change="Form Last Month" icon={<DoneIcon />} badgeVariant="success" />
+              <SummaryCard title="All Task" value="32,981" change="+5% From Last Month" icon={<AllTaskIcon />} badgeVariant="info" />
+              <SummaryCard title="In Progress" value="2500" change="+12% From Last Month" icon={<InProgressIcon />} badgeVariant="warning" />
+              <SummaryCard title="Stuck" value="1255" change="-8% From Last Month" icon={<StuckIcon />} badgeVariant="destructive" />
+              <SummaryCard title="Done" value="4,678" change="+20% From Last Month" icon={<DoneIcon />} badgeVariant="success" />
             </div>
             
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -76,7 +76,6 @@ export function DashboardPage() {
                 </div>
                 <div className="grid gap-6 lg:col-span-1">
                     <TomorrowNote />
-                    <MyProgress />
                 </div>
             </div>
 

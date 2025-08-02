@@ -20,8 +20,8 @@ type ProjectCardProps = {
 const statusVariantMap: { [key: string]: "info" | "warning" | "destructive" | "success" | "default" } = {
   "Up Coming": "info",
   "In Progress": "warning",
-  Stuck: "destructive",
-  Done: "success",
+  "Stuck": "destructive",
+  "Done": "success",
 }
 
 function ProgressDots({ progress }: { progress: number }) {
@@ -68,7 +68,7 @@ export function ProjectCard({
   activities,
 }: ProjectCardProps) {
   return (
-    <Card className="shadow-md">
+    <Card className="shadow-sm">
       <CardHeader className="flex flex-row items-start justify-between pb-2">
         <Badge variant={statusVariantMap[status] || "default"} className="font-medium">{status}</Badge>
         <Button variant="ghost" size="icon" className="h-8 w-8">
