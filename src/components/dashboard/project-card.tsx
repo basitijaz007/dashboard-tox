@@ -33,7 +33,7 @@ function ProgressDots({ progress }: { progress: number }) {
         {Array.from({ length: totalDots }).map((_, index) => (
           <span
             key={index}
-            className={`h-2 w-2 rounded-full ${
+            className={`h-1.5 w-1.5 rounded-full ${
               index < filledDots ? 'bg-primary' : 'bg-muted'
             }`}
           />
@@ -45,10 +45,10 @@ function ProgressDots({ progress }: { progress: number }) {
 function TeamAvatars({ team }: { team: string[] }) {
     return (
       <div className="flex">
-        {team.map((avatar, index) => (
+        {team.map((_, index) => (
           <Avatar key={index} className="h-8 w-8 -ml-2 border-2 border-card">
-            <AvatarImage src={avatar} alt="Team member" data-ai-hint="team member" />
-            <AvatarFallback>{avatar.charAt(0)}</AvatarFallback>
+            <AvatarImage src={`https://placehold.co/32x32.png?text=${index+1}`} alt="Team member" data-ai-hint="team member" />
+            <AvatarFallback>T</AvatarFallback>
           </Avatar>
         ))}
       </div>
@@ -68,51 +68,49 @@ export function ProjectCard({
   activities,
 }: ProjectCardProps) {
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <Badge variant={statusVariantMap[status] || "default"}>{status}</Badge>
+    <Card className="shadow-md">
+      <CardHeader className="flex flex-row items-start justify-between pb-2">
+        <Badge variant={statusVariantMap[status] || "default"} className="font-medium">{status}</Badge>
         <Button variant="ghost" size="icon" className="h-8 w-8">
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-            <div>
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="text-sm text-muted-foreground">{description}</p>
+      <CardContent className="pt-2 space-y-4">
+        <div>
+            <h3 className="text-base font-bold">{title}</h3>
+            <p className="text-sm text-muted-foreground">{description}</p>
+        </div>
+      
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+                <Calendar className="h-4 w-4" />
+                <span>Deadline: {deadline}</span>
             </div>
-          
-            <div className="flex items-center justify-between text-sm text-muted-foreground">
-                <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4" />
-                    <span>Deadline: {deadline}</span>
+        </div>
+
+        <div>
+            <div className="flex justify-between items-center mb-2">
+                <span className="text-sm font-medium text-muted-foreground">Progress</span>
+                <span className="text-sm font-semibold">{progress}%</span>
+            </div>
+            <ProgressDots progress={progress} />
+        </div>
+
+        <div className="flex justify-between text-sm">
+            <p className="text-muted-foreground">Start Date: <span className="font-semibold text-foreground">{startDate}</span></p>
+            <p className="text-muted-foreground">Priority: <span className="font-semibold text-foreground">{priority}</span></p>
+        </div>
+
+        <div className="border-t border-border pt-4 flex justify-between items-center">
+            <TeamAvatars team={team} />
+            <div className="flex gap-4 text-sm text-muted-foreground">
+                <div className="flex items-center gap-1.5">
+                    <Briefcase className="h-4 w-4" />
+                    <span>{tasks} tasks</span>
                 </div>
-            </div>
-
-            <div>
-                <div className="flex justify-between items-center mb-1">
-                    <span className="text-sm font-medium">Progress</span>
-                    <span className="text-sm font-semibold">{progress}%</span>
-                </div>
-                <ProgressDots progress={progress} />
-            </div>
-
-            <div className="flex justify-between text-sm">
-                <p>Start Date: <span className="font-semibold text-foreground">{startDate}</span></p>
-                <p>Priority: <span className="font-semibold text-foreground">{priority}</span></p>
-            </div>
-
-            <div className="border-t border-border pt-4 flex justify-between items-center">
-                <TeamAvatars team={team} />
-                <div className="flex gap-4 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                        <Briefcase className="h-4 w-4" />
-                        <span>{tasks} tasks</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                        <Activity className="h-4 w-4" />
-                        <span>{activities} activities</span>
-                    </div>
+                <div className="flex items-center gap-1.5">
+                    <Activity className="h-4 w-4" />
+                    <span>{activities} activities</span>
                 </div>
             </div>
         </div>

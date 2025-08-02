@@ -1,5 +1,5 @@
 "use client"
-import { Home, FileText, BarChart2, Users, Settings, MoreHorizontal, LifeBuoy } from "lucide-react"
+import { Home, FileText, Bell, BarChart2, Users, MoreHorizontal, LifeBuoy, Settings } from "lucide-react"
 import {
   Accordion,
   AccordionContent,
@@ -15,17 +15,20 @@ import {
   SidebarFooter,
   SidebarSeparator,
 } from "@/components/ui/sidebar"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 export function DashboardSidebar() {
   return (
     <>
-      <SidebarHeader>
-        <div className="flex items-center gap-2 p-4">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-8 h-8 fill-primary">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5-10-5-10 5z"></path>
+      <SidebarHeader className="p-4">
+        <div className="flex items-center gap-2">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                className="h-8 w-8 fill-primary"
+            >
+                <path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm2 2h8v2H8V8zm0 4h5v2H8v-2z" />
             </svg>
-            <span className="font-semibold text-2xl text-primary">DashForge</span>
+            <span className="font-semibold text-xl text-primary">Taskox</span>
         </div>
       </SidebarHeader>
 
@@ -52,8 +55,8 @@ export function DashboardSidebar() {
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
-                    <Users />
-                    <span>Analytics</span>
+                    <Bell />
+                    <span>Notifications</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -66,13 +69,13 @@ export function DashboardSidebar() {
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
                     <BarChart2 />
-                    <span>Project Alpha</span>
+                    <span>Test Project 1</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
                     <BarChart2 />
-                    <span>Project Beta</span>
+                    <span>Test Project 2</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -112,17 +115,6 @@ export function DashboardSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
-        <SidebarSeparator />
-         <div className="flex items-center gap-3 p-3">
-            <Avatar className="h-10 w-10">
-                <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint="user avatar" />
-                <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-                <span className="font-semibold text-sm text-foreground">John Doe</span>
-                <span className="text-xs text-muted-foreground">john.doe@email.com</span>
-            </div>
-         </div>
       </SidebarFooter>
     </>
   )
