@@ -7,14 +7,15 @@ export function CallMeetingCard() {
   return (
     <Card className="bg-blue-500 text-white p-6 rounded-2xl flex flex-col justify-between h-full relative overflow-hidden">
        <div className="absolute -right-10 -bottom-10 text-white/20">
-        <svg width="200" height="200" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21 8V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V7C3 5.89543 3.89543 5 5 5H14L17 8H21Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
-            <path d="M12 15L15 12.5L12 10V15Z" fill="currentColor"/>
+        <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
         </svg>
       </div>
 
       <div className="relative z-10">
-        <h2 className="text-4xl font-bold leading-tight">Call Meeting Today</h2>
+        <h2 className="text-4xl font-bold leading-tight">
+          Call Meeting<br />Today
+        </h2>
 
         <div className="flex items-center gap-3 mt-4">
           <Avatar className="h-12 w-12 border-2 border-white">
