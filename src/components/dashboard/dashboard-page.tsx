@@ -6,7 +6,6 @@ import { DashboardSubHeader } from "@/components/dashboard/sub-header"
 import { SummaryCard } from "@/components/dashboard/summary-card"
 import { ProjectCard } from "@/components/dashboard/project-card"
 import { TomorrowNote } from "@/components/dashboard/tomorrow-note"
-import { MyProgressClient } from "@/components/dashboard/my-progress-client"
 import { CallMeetingCard } from "@/components/dashboard/call-meeting-card"
 import { LastMeetingList } from "@/components/dashboard/last-meeting-list"
 
@@ -85,10 +84,6 @@ export function DashboardPage() {
               <div className="grid gap-6">
                 <TomorrowNote />
               </div>
-            </div>
-
-            <div className="mt-6">
-              <MyProgressClient />
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
