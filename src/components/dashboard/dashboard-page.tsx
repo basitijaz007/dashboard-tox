@@ -4,9 +4,9 @@ import { DashboardSidebar } from "@/components/dashboard/sidebar"
 import { DashboardHeader } from "@/components/dashboard/header"
 import { DashboardSubHeader } from "@/components/dashboard/sub-header"
 import { SummaryCard } from "@/components/dashboard/summary-card"
-import { OverviewChart } from "@/components/dashboard/overview-chart"
-import { RecentSales } from "@/components/dashboard/recent-sales"
-import { TasksTable } from "@/components/dashboard/tasks-table"
+import { ProjectCard } from "@/components/dashboard/project-card"
+import { TomorrowNote } from "@/components/dashboard/tomorrow-note"
+import { MyProgress } from "@/components/dashboard/my-progress"
 
 const AllTaskIcon = () => (
     <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -48,9 +48,14 @@ const AllTaskIcon = () => (
         <path d="M24 29V32" stroke="#009688" strokeWidth="2" strokeLinecap="round"/>
     </svg>
   );
-  
-  
 
+const projectData = [
+    { status: "Up Coming", title: "Mobile App Development", description: "UI component library for design system", deadline: "Nov 15, 2023", progress: 65, startDate: "Oct 1, 2023", priority: "High", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 24, activities: 128 },
+    { status: "In Progress", title: "Mobile App Development", description: "UI component library for design system", deadline: "Nov 15, 2023", progress: 65, startDate: "Oct 1, 2023", priority: "Low", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 24, activities: 128 },
+    { status: "Stuck", title: "Mobile App Development", description: "UI component library for design system", deadline: "Nov 15, 2023", progress: 65, startDate: "Oct 1, 2023", priority: "Low", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 24, activities: 128 },
+    { status: "Done", title: "Mobile App Development", description: "UI component library for design system", deadline: "Nov 15, 2023", progress: 65, startDate: "Oct 1, 2023", priority: "High", team: ["/avatars/01.png", "/avatars/02.png", "/avatars/03.png"], tasks: 24, activities: 128 },
+]
+  
 export function DashboardPage() {
   return (
     <SidebarProvider>
@@ -62,23 +67,28 @@ export function DashboardPage() {
           <DashboardHeader />
           <DashboardSubHeader />
           <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <SummaryCard title="All Task" value="32,981" change="Form Last Month" icon={<AllTaskIcon />} badgeVariant="info" />
               <SummaryCard title="In Progress" value="2500" change="Form Last Month" icon={<InProgressIcon />} badgeVariant="warning" />
               <SummaryCard title="Stuck" value="1255" change="Form Last Month" icon={<StuckIcon />} badgeVariant="destructive" />
               <SummaryCard title="Done" value="4,678" change="Form Last Month" icon={<DoneIcon />} badgeVariant="success" />
             </div>
-            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
-              <div className="lg:col-span-3">
-                <OverviewChart />
+            
+            <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
+              <div className="grid gap-6 xl:col-span-2 md:grid-cols-2">
+                {projectData.map((project, index) => (
+                  <ProjectCard key={index} {...project} />
+                ))}
               </div>
-              <div className="lg:col-span-2">
-                <RecentSales />
+              <div className="grid gap-6">
+                <TomorrowNote />
               </div>
             </div>
+
             <div className="mt-6">
-                <TasksTable />
+              <MyProgress />
             </div>
+
           </main>
         </div>
       </div>
