@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Calendar, MoreHorizontal, Briefcase, Activity } from "lucide-react"
+import { Progress } from "@/components/ui/progress"
 
 type ProjectCardProps = {
   status: string
@@ -24,22 +25,11 @@ const statusVariantMap: { [key: string]: "info" | "warning" | "destructive" | "s
   "Done": "success",
 }
 
-function ProgressDots({ progress }: { progress: number }) {
-    const totalDots = 15;
-    const filledDots = Math.round((progress / 100) * totalDots);
-  
-    return (
-      <div className="flex gap-1">
-        {Array.from({ length: totalDots }).map((_, index) => (
-          <span
-            key={index}
-            className={`h-1.5 w-1.5 rounded-full ${
-              index < filledDots ? 'bg-primary' : 'bg-muted'
-            }`}
-          />
-        ))}
-      </div>
-    );
+const progressColorMap: { [key: string]: string } = {
+    "Up Coming": "bg-blue-500",
+    "In Progress": "bg-yellow-500",
+    "Stuck": "bg-pink-500",
+    "Done": "bg-green-500",
   }
 
 function TeamAvatars({ team }: { team: string[] }) {
@@ -89,11 +79,11 @@ export function ProjectCard({
         </div>
 
         <div>
-            <div className="flex justify-between items-center mb-2">
-                <span className="text-sm font-medium text-muted-foreground">Progress</span>
+            <div className="flex justify-between items-center mb-1">
+                <span className="text-sm font-medium">Progress</span>
                 <span className="text-sm font-semibold">{progress}%</span>
             </div>
-            <ProgressDots progress={progress} />
+            <Progress value={progress} className="h-2 [&>div]:bg-primary" />
         </div>
 
         <div className="flex justify-between text-sm">

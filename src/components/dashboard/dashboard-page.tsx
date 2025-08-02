@@ -74,8 +74,9 @@ export function DashboardPage() {
                     <ProjectCard key={index} {...project} />
                     ))}
                 </div>
-                <div className="grid gap-6 lg:col-span-1">
+                <div className="grid gap-6 lg:col-span-1 grid-rows-[auto_1fr]">
                     <TomorrowNote />
+                    <MyProgress />
                 </div>
             </div>
 
