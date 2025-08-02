@@ -1,5 +1,5 @@
 "use client"
-import { Home, FileText, BarChart2, Users, Bell, MoreHorizontal } from "lucide-react"
+import { Home, FileText, BarChart2, Users, Settings, MoreHorizontal, LifeBuoy } from "lucide-react"
 import {
   Accordion,
   AccordionContent,
@@ -12,7 +12,10 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarFooter,
+  SidebarSeparator,
 } from "@/components/ui/sidebar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 export function DashboardSidebar() {
   return (
@@ -25,16 +28,18 @@ export function DashboardSidebar() {
             <span className="font-semibold text-2xl text-primary">DashForge</span>
         </div>
       </SidebarHeader>
+
       <SidebarContent className="!px-2 flex-grow">
+        <SidebarMenu>
+            <SidebarMenuItem className="px-2">
+                <SidebarMenuButton href="#" isActive>
+                    <Home />
+                    <span>Home</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
+
         <Accordion type="multiple" defaultValue={["dashboards", "my-work"]} className="w-full">
-            <SidebarMenu>
-                <SidebarMenuItem className="px-2">
-                    <SidebarMenuButton href="#" isActive>
-                        <Home />
-                        <span>Home</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </SidebarMenu>
           <AccordionItem value="dashboards" className="border-b-0">
             <AccordionTrigger className="text-xs font-bold uppercase text-muted-foreground px-4 py-2 hover:no-underline">Dashboards</AccordionTrigger>
             <AccordionContent className="pb-0">
@@ -47,8 +52,8 @@ export function DashboardSidebar() {
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
-                    <Bell />
-                    <span>Notifications</span>
+                    <Users />
+                    <span>Analytics</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -61,34 +66,64 @@ export function DashboardSidebar() {
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
                     <BarChart2 />
-                    <span>Test Project 1</span>
+                    <span>Project Alpha</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
                     <BarChart2 />
-                    <span>Test Project 2</span>
+                    <span>Project Beta</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </AccordionContent>
           </AccordionItem>
-           <SidebarMenu>
-                <SidebarMenuItem className="px-2">
-                    <SidebarMenuButton href="#">
-                        <Users />
-                        <span>Teams</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem className="px-2">
-                    <SidebarMenuButton href="#">
-                        <MoreHorizontal />
-                        <span>More</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </SidebarMenu>
         </Accordion>
+        
+        <SidebarMenu className="mt-2">
+            <SidebarMenuItem className="px-2">
+                <SidebarMenuButton href="#">
+                    <Users />
+                    <span>Teams</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem className="px-2">
+                <SidebarMenuButton href="#">
+                    <MoreHorizontal />
+                    <span>More</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarContent>
+
+      <SidebarFooter>
+        <SidebarSeparator />
+        <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                    <LifeBuoy/>
+                    <span>Support</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                    <Settings/>
+                    <span>Settings</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
+        <SidebarSeparator />
+         <div className="flex items-center gap-3 p-3">
+            <Avatar className="h-10 w-10">
+                <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint="user avatar" />
+                <AvatarFallback>U</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col">
+                <span className="font-semibold text-sm text-foreground">John Doe</span>
+                <span className="text-xs text-muted-foreground">john.doe@email.com</span>
+            </div>
+         </div>
+      </SidebarFooter>
     </>
   )
 }
