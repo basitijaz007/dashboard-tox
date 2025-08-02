@@ -1,6 +1,6 @@
 "use client"
-import { useEffect } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Bot, Loader2 } from 'lucide-react';
 import {
   Dialog,
@@ -36,7 +36,7 @@ type SmartLayoutDialogProps = {
 }
 
 export function SmartLayoutDialog({ open, onOpenChange }: SmartLayoutDialogProps) {
-  const [state, formAction] = useFormState(handleAdjustLayout, initialState);
+  const [state, formAction] = useActionState(handleAdjustLayout, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
