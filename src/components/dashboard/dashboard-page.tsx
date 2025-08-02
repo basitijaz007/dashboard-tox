@@ -8,6 +8,7 @@ import {
 import { Sidebar, SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { DashboardSidebar } from "@/components/dashboard/sidebar"
 import { DashboardHeader } from "@/components/dashboard/header"
+import { DashboardSubHeader } from "@/components/dashboard/sub-header"
 import { SummaryCard } from "@/components/dashboard/summary-card"
 import { OverviewChart } from "@/components/dashboard/overview-chart"
 import { RecentSales } from "@/components/dashboard/recent-sales"
@@ -22,6 +23,7 @@ export function DashboardPage() {
         </Sidebar>
         <div className="flex-1">
           <DashboardHeader />
+          <DashboardSubHeader />
           <main className="p-4 sm:p-6 lg:p-8">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <SummaryCard title="Total Revenue" value="$45,231.89" change="+20.1% from last month" icon={DollarSign} />
