@@ -19,7 +19,7 @@ export function RecentSales() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Sales</CardTitle>
+        <CardTitle>New Customers</CardTitle>
         <CardDescription>You made 265 sales this month.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">

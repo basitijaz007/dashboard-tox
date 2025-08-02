@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useTheme } from "next-themes"
-import { Bell, Moon, Search, Sun } from "lucide-react"
+import { Bell, Moon, Search, Sun, Bot } from "lucide-react"
 
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
@@ -25,15 +25,19 @@ export function DashboardHeader() {
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
       <SidebarTrigger className="md:hidden" />
-      <div className="relative flex-1">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          placeholder="Search..."
-          className="w-full rounded-full bg-muted pl-10 md:w-[300px] lg:w-[400px]"
-        />
+      <div className="flex-1">
+        <h1 className="text-2xl font-bold">Dashboard</h1>
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex flex-1 items-center justify-end gap-4">
+        <div className="relative flex-shrink">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Search..."
+            className="w-full rounded-full bg-muted pl-10 md:w-[200px] lg:w-[300px]"
+          />
+        </div>
         <Button variant="outline" onClick={() => setIsSmartLayoutOpen(true)}>
+          <Bot className="mr-2 h-4 w-4" />
           Smart Layout
         </Button>
         <SmartLayoutDialog open={isSmartLayoutOpen} onOpenChange={setIsSmartLayoutOpen} />
@@ -67,8 +71,9 @@ function UserDropdown() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem>My Account</DropdownMenuItem>
         <DropdownMenuItem>Settings</DropdownMenuItem>
+        <DropdownMenuItem>Support</DropdownMenuItem>
         <DropdownMenuSeparator />
         <div className="px-2 py-1.5">
           <Label htmlFor="theme-switcher" className="flex items-center gap-2 cursor-pointer">

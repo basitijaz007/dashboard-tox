@@ -1,26 +1,23 @@
 "use client"
-import { Home, FileText, Bell, BarChart2, Users, MoreHorizontal, ChevronDown } from "lucide-react"
+import { Home, FileText, BarChart2, Users, Settings, LifeBuoy, LogOut } from "lucide-react"
 import {
   SidebarHeader,
   SidebarContent,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarFooter,
 } from "@/components/ui/sidebar"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
-import { Button } from "@/components/ui/button"
 
 export function DashboardSidebar() {
   return (
     <>
-      <SidebarHeader className="border-b">
+      <SidebarHeader>
         <div className="flex items-center gap-2 p-2">
-          {/* You can add a logo here if you have one */}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-6 h-6">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5-10-5-10 5z" fill="currentColor"></path>
+            </svg>
+            <span className="font-semibold text-lg">Acme Inc.</span>
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -28,75 +25,51 @@ export function DashboardSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton href="#" isActive>
               <Home />
-              <span>Home</span>
+              <span>Dashboard</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
-        </SidebarMenu>
-
-        <Accordion type="multiple" defaultValue={["dashboards", "my-work"]} className="w-full px-2">
-          <AccordionItem value="dashboards" className="border-none">
-            <AccordionTrigger className="text-xs font-semibold uppercase text-muted-foreground hover:no-underline py-2 justify-start gap-2">
-              <span>Dashboards</span>
-              <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
-            </AccordionTrigger>
-            <AccordionContent className="p-0">
-              <SidebarMenu className="pl-4 border-l ml-2">
-                <SidebarMenuItem>
-                  <SidebarMenuButton href="#">
-                    <FileText />
-                    <span>Reporting</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton href="#">
-                    <Bell />
-                    <span>Notifications</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="my-work" className="border-none">
-            <AccordionTrigger className="text-xs font-semibold uppercase text-muted-foreground hover:no-underline py-2 justify-start gap-2">
-              <span>My Work</span>
-              <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
-            </AccordionTrigger>
-            <AccordionContent className="p-0">
-              <SidebarMenu className="pl-4 border-l ml-2">
-                <SidebarMenuItem>
-                  <SidebarMenuButton href="#">
-                    <BarChart2 />
-                    <span>Test Project 1</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton href="#">
-                    <BarChart2 />
-                    <span>Test Project 2</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-        
-        <SidebarMenu className="mt-2">
           <SidebarMenuItem>
             <SidebarMenuButton href="#">
-              <Users />
-              <span>Teams</span>
+              <FileText />
+              <span>Orders</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="#">
+              <BarChart2 />
+              <span>Analytics</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton href="#">
-              <MoreHorizontal />
-              <span>More</span>
+              <Users />
+              <span>Customers</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-
       </SidebarContent>
+      <SidebarFooter>
+        <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                    <Settings />
+                    <span>Settings</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                    <LifeBuoy />
+                    <span>Help</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton href="#">
+                    <LogOut />
+                    <span>Log Out</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </>
   )
 }
